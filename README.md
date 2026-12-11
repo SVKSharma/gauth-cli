@@ -32,6 +32,16 @@
 
 ---
 
+## 📸 See it in action
+
+<p align="center">
+  <img src="assets/screenshots/gauth-menu.png" alt="gauth interactive menu showing the pixel cat banner, saved profiles, the current GitHub repository, and the available actions" width="100%">
+</p>
+
+<p align="center"><em>Run <code>gauth</code> in any folder — the menu adapts to the repository you are in.</em></p>
+
+---
+
 ## ✨ What's new in 0.1.2
 
 - **SHA-256 repositories** — GitHub now lets you pick the hash algorithm when you create a repository (SHA-1 or SHA-256). gauth reads the algorithm from the repository you point it at and configures your local repository to match, so a push no longer dies with `the receiving end does not support this repository's hash algorithm`.
@@ -354,6 +364,12 @@ GitHub fixes a repository's hash algorithm when the repository is created, and G
 2. Paste the SSH URL into gauth as usual.
 3. gauth detects the algorithm (Git protocol capability, so empty repositories work), then runs `git init --object-format=…` to match, or verifies an existing repository.
 
+<p align="center">
+  <img src="assets/screenshots/gauth-init-sha256.png" alt="gauth init plan showing Hash algorithm SHA-256 detected from GitHub, the repository being initialized, and the pre-push guard being installed" width="100%">
+</p>
+
+<p align="center"><em>Paste the GitHub URL: gauth reads the algorithm and initializes the local repository to match.</em></p>
+
 `--hash` and the `Hash algorithm` setting are fallbacks for when GitHub cannot be reached; a detected value always wins, because only GitHub's value can be pushed to.
 
 If a local repository already has commits in the other algorithm, gauth stops and explains the two fixes: clone the GitHub repository fresh, or recreate it on GitHub with the matching algorithm. gauth 0.1.2 does not rewrite history between algorithms.
@@ -450,6 +466,12 @@ Before a push is allowed, the guard checks:
 
 If GitHub uses a different hash algorithm than the local repository, the guard blocks the push and explains why, because Git cannot transfer objects between the two. Set `GAUTH_SKIP_HASH_CHECK=1` to bypass this check.
 
+<p align="center">
+  <img src="assets/screenshots/gauth-hash-guard.png" alt="gauth pre-push guard blocking a SHA-1 repository from pushing to a SHA-256 GitHub repository, with the reason and the two available fixes" width="100%">
+</p>
+
+<p align="center"><em>A confirmed mismatch is blocked before Git fails, with the two fixes.</em></p>
+
 If the remote would use the selected profile's alias, the push continues. If it would use a different alias — or an HTTPS remote — the guard blocks the push, shows the mismatch, and offers the configured profiles. Choosing a profile updates `remote.origin.url` to that profile's alias and asks you to run `git push` again, so the next push actually uses the new SSH alias.
 
 The guard also identifies a profile from a cloned repository's alias URL (for example `git@github.com-work:owner/repo.git`) and records it in `gauth.profile`.
@@ -465,6 +487,18 @@ Safety behavior:
 - `git push --no-verify` bypasses any hook, as with all Git hooks.
 
 Run `gauth doctor` in a repository to see whether the guard is installed, or `gauth doctor --fix` to install or refresh it. The test suite uses `GAUTH_HOOK_NO_PROMPT=1` to exercise the guard without an interactive terminal.
+
+---
+
+## 🩺 Doctor
+
+`gauth doctor` checks the installation, file permissions, SSH aliases, the pre-push guard, and — inside a repository — the hash algorithm. It reports whether your local repository and the GitHub repository use the same algorithm, and whether your Git is new enough for SHA-256.
+
+<p align="center">
+  <img src="assets/screenshots/gauth-doctor.png" alt="gauth doctor repository section reporting a local SHA-256 repository, Git 2.30+ support, a matching SHA-256 origin, and an installed pre-push guard" width="100%">
+</p>
+
+Run `gauth doctor --fix` in a repository to install or refresh a missing guard. Add `--test` to verify each profile's SSH connection.
 
 ---
 
