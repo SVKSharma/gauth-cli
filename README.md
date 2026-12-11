@@ -14,8 +14,8 @@
   gauth is a Bash CLI that connects Git repositories to GitHub accounts. It handles SSH keys, <code>~/.ssh/config</code> aliases, permissions, <code>ssh-agent</code>, <code>ssh -T</code>, local Git identity, and <code>remote.origin.url</code>. Linux + macOS. User-facing docs: <code>README.md</code>.
 </p>
 
-[![GitHub](https://img.shields.io/badge/GitHub-View%20on%20GitHub-181717?style=for-the-badge&logo=github)](https://github.com/SVKSharma/gauth)
-[![Version](https://img.shields.io/badge/Version-0.1.2-7aa2f7?style=for-the-badge)](https://github.com/SVKSharma/gauth)
+[![GitHub](https://img.shields.io/badge/GitHub-View%20on%20GitHub-181717?style=for-the-badge&logo=github)](https://github.com/SVKSharma/gauth-cli)
+[![Version](https://img.shields.io/badge/Version-0.1.2-7aa2f7?style=for-the-badge)](https://github.com/SVKSharma/gauth-cli)
 [![Bash](https://img.shields.io/badge/Bash-3.2%2B-4e73df?style=for-the-badge)](https://www.gnu.org/software/bash/)
 
 </div>
@@ -26,7 +26,7 @@
 
 | Resource | Link |
 | --- | --- |
-| 📦 **Source code** | [github.com/SVKSharma/gauth](https://github.com/SVKSharma/gauth) |
+| 📦 **Source code** | [github.com/SVKSharma/gauth-cli](https://github.com/SVKSharma/gauth-cli) |
 | 🛠️ **Build & test** | `./build.sh && bash -n dist/gauth && ./tests/run.sh` |
 | 📄 **License** | MIT. See [LICENSE](LICENSE). |
 
